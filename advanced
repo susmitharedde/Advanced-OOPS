@@ -1,0 +1,63 @@
+# Encapsulation
+class Person:
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age  # private variable
+
+    def get_age(self):
+        return self.__age
+
+    def display(self):
+        print(f"Name: {self.name}")
+        print(f"Age: {self.__age}")
+
+
+# Multilevel Inheritance
+class Employee(Person):
+    def __init__(self, name, age, emp_id):
+        super().__init__(name, age)
+        self.emp_id = emp_id
+
+    def display(self):
+        super().display()
+        print(f"Employee ID: {self.emp_id}")
+
+
+class Manager(Employee):
+    def __init__(self, name, age, emp_id, department):
+        super().__init__(name, age, emp_id)
+        self.department = department
+
+    # Polymorphism (Method Overriding)
+    def display(self):
+        super().display()
+        print(f"Department: {self.department}")
+
+
+class Company:
+
+    # Static Method
+    @staticmethod
+    def company_name():
+        print("Company: Edutech Solution")
+
+    # Instance Method
+    def welcome(self):
+        print("Welcome to the Company")
+
+
+# Main Program
+m = Manager("Susmitha", 21, "EMP101", "IT")
+
+print("=== Employee Details ===")
+m.display()
+
+print("\n=== Encapsulation ===")
+print("Age accessed using getter:", m.get_age())
+
+print("\n=== Static Method ===")
+Company.company_name()
+
+print("\n=== Instance Method ===")
+c = Company()
+c.welcome()
